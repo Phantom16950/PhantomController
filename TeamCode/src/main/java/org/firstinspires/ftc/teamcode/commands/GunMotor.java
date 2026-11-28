@@ -17,12 +17,14 @@ import java.util.Set;
 
 public class GunMotor implements Command {
     private DcMotorEx gun;
+    private DcMotorEx preGun;
     private LinearOpMode opMode;
     private byte t = 0;
-
+    private byte c = 0;
     public GunMotor(LinearOpMode opMode) {
         this.opMode = opMode;
         gun = opMode.hardwareMap.get(DcMotorEx.class, "siska");
+        preGun = opMode.hardwareMap.get(DcMotorEx.class, "pre-siska");
     }
 
     @Override
@@ -64,19 +66,31 @@ public class GunMotor implements Command {
     @Override
     public void execute() {
 
-        if (opMode.gamepad1.a) {
+        if (opMode.gamepad2.a) {
             if (t == -76) {
                 t = 0;
             } else if (t == 0) {
                 t = -76;
             }
+
             opMode.sleep(200);
         }
 
         if (t == -76) {
-            gun.setPower(0.9);
+            if (c == -76) {
+                preGun.setPower(-1);
+            }
+            gun.setPower(-0.785);
         } else  if (t == 0) {
             gun.setPower(0);
+        }
+        if (c == 0){
+            if (t == -76) {
+                opMode.sleep(1800);
+                c = -76;
+            }
+        } else if (t == 0) {
+            c = 0;
         }
 //
 

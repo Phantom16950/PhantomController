@@ -22,7 +22,6 @@ public class GamePad implements Command {
         rf = opMode.hardwareMap.get(DcMotorImplEx.class, "rf");
         rb = opMode.hardwareMap.get(DcMotorImplEx.class, "rb");
 
-        rf.setDirection(DcMotorSimple.Direction.REVERSE);
         rb.setDirection(DcMotorSimple.Direction.REVERSE);
     }
     @Override
