@@ -70,10 +70,19 @@ public class PreGunMotor implements Command {
             }
             opMode.sleep(200);
         }
+        if (opMode.gamepad2.left_trigger_pressed) {
+            if (c == 0) {
+                c = 76;
+            } else if (c == 76) {
+                c = 0;
+            }
+        }
 
         if (c == -76) {
             gun.setPower(-1);
-        } else  if (c == 0) {
+        } else  if (c == 76) {
+            gun.setPower(1);
+        } else if (c == 0) {
             gun.setPower(0);
         }
 //
