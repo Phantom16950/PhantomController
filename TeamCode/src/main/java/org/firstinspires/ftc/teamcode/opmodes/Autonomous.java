@@ -28,10 +28,10 @@ public class Autonomous extends LinearOpMode{
 
         waitForStart();
         if (opModeIsActive()) {
-            lf.setPower(-0.2);
-            lb.setPower(-0.2);
-            rf.setPower(-0.2);
-            rb.setPower(-0.2);
+            lf.setPower(0.2);
+            lb.setPower(0.2);
+            rf.setPower(0.2);
+            rb.setPower(0.2);
             sleep(700);
             lf.setPower(0);
             lb.setPower(0);
