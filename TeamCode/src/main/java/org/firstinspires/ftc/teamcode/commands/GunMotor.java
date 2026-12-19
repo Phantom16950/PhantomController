@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.commands;
 
-import com.bylazar.field.Line;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.behaviors.BlockedBehavior;
 import com.pedropathing.ivy.behaviors.ConflictBehavior;
@@ -80,7 +79,7 @@ public class GunMotor implements Command {
             if (c == -76) {
                 preGun.setPower(-1);
             }
-            gun.setPower(-0.92);
+            gun.setPower(-0.925);
         } else  if (t == 0) {
             gun.setPower(0);
         }
@@ -89,6 +88,7 @@ public class GunMotor implements Command {
                 opMode.sleep(1800);
                 c = -76;
             }
+            preGun.setPower(0);
         } else if (t == 0) {
             c = 0;
         }
@@ -99,8 +99,9 @@ public class GunMotor implements Command {
     @Override
     public void end(EndCondition endCondition) {
         gun.setPower(0);
+        preGun.setPower(0);
         t = 0;
-
+        c = 0;
     }
 
 }
