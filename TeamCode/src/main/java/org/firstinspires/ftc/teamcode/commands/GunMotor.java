@@ -80,7 +80,7 @@ public class GunMotor implements Command {
             if (c == -76) {
                 preGun.setPower(-1);
             }
-            gun.setPower(-0.785);
+            gun.setPower(-0.92);
         } else  if (t == 0) {
             gun.setPower(0);
         }
