@@ -28,21 +28,19 @@ public class Autonomous extends LinearOpMode{
 
         waitForStart();
         if (opModeIsActive()) {
-            inTake.setPower(-1);
             lf.setPower(0.5);
             lb.setPower(0.5);
             rf.setPower(0.5);
             rb.setPower(0.5);
-            sleep(5000);
-            inTake.setPower(0);
+            sleep(3100);
             lf.setPower(0);
             lb.setPower(0);
             rf.setPower(0);
             rb.setPower(0);
             sleep(700);
-            gun.setPower(-0.925);
+            gun.setPower(-0.95);
             sleep(1800);
-            preGun.setPower(1);
+            preGun.setPower(-1);
             sleep(3000);
             gun.setPower(0);
             preGun.setPower(0);
@@ -50,12 +48,12 @@ public class Autonomous extends LinearOpMode{
             lb.setPower(-0.5);
             rf.setPower(-0.5);
             rb.setPower(-0.5);
-            sleep(4400);
+            sleep(2400);
             lf.setPower(0);
             lb.setPower(0);
             rf.setPower(0);
             rb.setPower(0);
-            sleep(7500);
+            sleep(750);
             lf.setPower(0.5);
             lb.setPower(-0.5);
             rf.setPower(-0.5);
