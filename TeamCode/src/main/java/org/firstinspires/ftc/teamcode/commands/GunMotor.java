@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.commands;
 
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.behaviors.BlockedBehavior;
 import com.pedropathing.ivy.behaviors.ConflictBehavior;
@@ -18,8 +20,8 @@ public class GunMotor implements Command {
     private DcMotorEx gun;
     private DcMotorEx preGun;
     private LinearOpMode opMode;
-    private byte t = 0;
-    private byte c = 0;
+    private byte i = 0;
+    private byte g = 0;
     public GunMotor(LinearOpMode opMode) {
         this.opMode = opMode;
         gun = opMode.hardwareMap.get(DcMotorEx.class, "siska");
@@ -65,43 +67,40 @@ public class GunMotor implements Command {
     @Override
     public void execute() {
 
-        if (opMode.gamepad2.a) {
-            if (t == -76) {
-                t = 0;
-            } else if (t == 0) {
-                t = -76;
+        if (opMode.gamepad1.a) {
+            if (i == -76) {
+                i = 0;
+            } else if (i == 0) {
+                i = -76;
             }
 
-            opMode.sleep(200);
-        }
+            opMode.sleep(350);        }
 
-        if (t == -76) {
-            if (c == -76) {
+        if (i == -76) {
+            if (g == -76) {
                 preGun.setPower(-1);
             }
             gun.setPower(-0.925);
-        } else  if (t == 0) {
+        } else  if (i == 0) {
             gun.setPower(0);
         }
-        if (c == 0){
-            if (t == -76) {
-                opMode.sleep(1800);
-                c = -76;
+        if (g == 0){
+            if (i == -76) {
+                waitMs(1800).schedule();
+                g = -76;
             }
             preGun.setPower(0);
-        } else if (t == 0) {
-            c = 0;
+        } else if (i == 0) {
+            g = 0;
         }
-//
-
     }
 
     @Override
     public void end(EndCondition endCondition) {
         gun.setPower(0);
         preGun.setPower(0);
-        t = 0;
-        c = 0;
+        i = 0;
+        g = 0;
     }
 
 }

@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.commands;
 
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+
 import com.bylazar.field.Line;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.behaviors.BlockedBehavior;
@@ -69,7 +71,7 @@ public class InTake implements Command {
             } else if (t == 0) {
                 t = -76;
             }
-            opMode.sleep(200);
+            waitMs(200).schedule();
         }
 
         if (opMode.gamepad2.y) {
@@ -78,7 +80,7 @@ public class InTake implements Command {
             } else if (t == 0) {
                 t = 76;
             }
-            opMode.sleep(200);
+            waitMs(200).schedule();
         }
 
         if (t == -76) {
